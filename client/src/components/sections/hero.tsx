@@ -16,21 +16,36 @@ export function HeroSection() {
         <div className="particle-grid"></div>
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+      <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
-          className="text-center lg:text-left"
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
+          className="relative mb-12"
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <img 
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&h=600" 
+            alt="Diverse creative team of professionals collaborating on brand strategy in modern workspace" 
+            className="rounded-xl shadow-2xl w-full h-64 md:h-80 object-cover"
+            data-testid="img-hero-diverse-team"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent rounded-xl"></div>
+        </motion.div>
+
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
           <h1 className="font-montserrat font-black text-4xl md:text-5xl lg:text-6xl text-primary mb-6 leading-tight">
             We Don't Build Brands.
             <span className="block text-gradient">We Birth Movements.</span>
           </h1>
-          <p className="font-sans text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+          <p className="font-sans text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-4xl mx-auto">
             The Tribe of Richard isn't your typical agency. We're a collective of visionaries, storytellers, and rebels who believe every brand has the power to change the world. We don't just create—we transform.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               onClick={() => scrollToSection('cta')}
               className="bg-accent text-accent-foreground px-8 py-4 text-lg font-montserrat font-semibold hover:bg-accent/90 transition-all hover-lift"
@@ -47,21 +62,6 @@ export function HeroSection() {
               Discover Our Process
             </Button>
           </div>
-        </motion.div>
-
-        <motion.div
-          className="relative"
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        >
-          <img 
-            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&h=800" 
-            alt="Creative team collaborating on brand strategy with design materials and digital devices in modern workspace" 
-            className="rounded-xl shadow-2xl w-full h-auto object-cover"
-            data-testid="img-hero-creative-workspace"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent rounded-xl"></div>
         </motion.div>
       </div>
     </section>
