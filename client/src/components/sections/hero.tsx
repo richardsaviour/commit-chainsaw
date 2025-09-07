@@ -10,7 +10,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="hero-gradient min-h-screen flex items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-16 relative overflow-hidden">
+    <section className="hero-gradient min-h-[80vh] md:min-h-screen flex items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-16 relative overflow-hidden">
       {/* Orange Particle Grid Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="particle-grid"></div>
