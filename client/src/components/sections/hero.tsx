@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Palette, Zap, Target, Sparkles, Triangle, Circle, Square } from "lucide-react";
+import { Palette, Zap, Target, Sparkles, Triangle, Circle, Square, Minus } from "lucide-react";
 
 export function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -16,7 +16,7 @@ export function HeroSection() {
       <div className="absolute inset-0 pointer-events-none">
         {/* Floating Brand Icons */}
         <motion.div
-          className="absolute top-20 left-10 text-accent/20"
+          className="absolute top-20 left-10 text-accent/40"
           animate={{ 
             y: [0, -20, 0], 
             rotate: [0, 5, -5, 0],
@@ -32,7 +32,7 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          className="absolute top-40 right-16 text-supporting/15"
+          className="absolute top-40 right-16 text-supporting/40"
           animate={{ 
             y: [0, 15, -10, 0], 
             rotate: [0, -8, 8, 0],
@@ -49,7 +49,7 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          className="absolute bottom-32 left-20 text-primary/10"
+          className="absolute bottom-32 left-20 text-primary/40"
           animate={{ 
             y: [0, -25, 10, 0], 
             rotate: [0, 15, -10, 0] 
@@ -65,7 +65,7 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          className="absolute top-60 right-32 text-accent/25"
+          className="absolute top-60 right-32 text-accent/40"
           animate={{ 
             y: [0, 12, -8, 0], 
             rotate: [0, -12, 12, 0],
@@ -83,7 +83,7 @@ export function HeroSection() {
 
         {/* Geometric Shapes */}
         <motion.div
-          className="absolute top-32 right-10 text-supporting/10"
+          className="absolute top-32 right-10 text-supporting/40"
           animate={{ 
             rotate: [0, 360],
             scale: [1, 1.2, 1] 
@@ -98,7 +98,7 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          className="absolute bottom-40 right-8 text-primary/15"
+          className="absolute bottom-40 right-8 text-primary/40"
           animate={{ 
             y: [0, -30, 0],
             scale: [1, 0.7, 1.1, 1] 
@@ -114,7 +114,7 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          className="absolute top-16 left-1/3 text-accent/10"
+          className="absolute top-16 left-1/3 text-accent/40"
           animate={{ 
             rotate: [0, 45, -45, 0],
             y: [0, 20, -15, 0] 
@@ -129,9 +129,58 @@ export function HeroSection() {
           <Square className="w-16 h-16" />
         </motion.div>
 
+        {/* Lines and Additional Shapes */}
+        <motion.div
+          className="absolute top-24 right-1/4 text-primary/40"
+          animate={{ 
+            rotate: [0, 90, 180, 270, 360],
+            scale: [1, 1.2, 1] 
+          }}
+          transition={{ 
+            duration: 14, 
+            repeat: Infinity, 
+            ease: "easeInOut",
+            delay: 1 
+          }}
+        >
+          <Minus className="w-20 h-20" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-20 right-1/3 text-supporting/40"
+          animate={{ 
+            rotate: [0, -45, 45, 0],
+            y: [0, -15, 15, 0] 
+          }}
+          transition={{ 
+            duration: 11, 
+            repeat: Infinity, 
+            ease: "easeInOut",
+            delay: 2.5 
+          }}
+        >
+          <div className="w-16 h-1 bg-current"></div>
+        </motion.div>
+
+        <motion.div
+          className="absolute top-1/3 left-16 text-accent/40"
+          animate={{ 
+            rotate: [0, 180],
+            scale: [1, 0.8, 1.1, 1] 
+          }}
+          transition={{ 
+            duration: 13, 
+            repeat: Infinity, 
+            ease: "easeInOut",
+            delay: 3.5 
+          }}
+        >
+          <div className="w-1 h-12 bg-current"></div>
+        </motion.div>
+
         {/* Floating Typography Elements */}
         <motion.div
-          className="absolute bottom-20 left-8 font-montserrat font-black text-6xl text-supporting/5 select-none"
+          className="absolute bottom-20 left-8 font-montserrat font-black text-6xl text-supporting/40 select-none"
           animate={{ 
             y: [0, -40, 20, 0],
             rotate: [0, 3, -3, 0] 
@@ -144,22 +193,6 @@ export function HeroSection() {
           }}
         >
           &
-        </motion.div>
-
-        <motion.div
-          className="absolute top-24 right-1/4 font-montserrat font-black text-8xl text-primary/5 select-none"
-          animate={{ 
-            rotate: [0, -5, 5, 0],
-            scale: [1, 1.1, 0.9, 1] 
-          }}
-          transition={{ 
-            duration: 18, 
-            repeat: Infinity, 
-            ease: "easeInOut",
-            delay: 4 
-          }}
-        >
-          @
         </motion.div>
       </div>
 
