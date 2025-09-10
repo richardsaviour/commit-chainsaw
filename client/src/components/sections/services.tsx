@@ -2,7 +2,8 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Check } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Video, Palette, Target, Users, Calendar, Megaphone, Zap, Camera } from "lucide-react";
 
 export function ServicesSection() {
   const ref = useRef(null);
@@ -15,6 +16,121 @@ export function ServicesSection() {
     }
   };
 
+  const services = [
+    {
+      icon: Video,
+      title: "Video Production & Editing",
+      description: "From corporate testimonials to viral social content, we create videos that captivate and convert",
+      features: [
+        "Corporate video production",
+        "Social media video content",
+        "Product demos & explainers",
+        "Event coverage & documentaries",
+        "Motion graphics & animations",
+        "Video ad campaigns"
+      ],
+      highlight: "Turn viewers into customers with cinematic storytelling"
+    },
+    {
+      icon: Palette,
+      title: "Branding & Rebranding",
+      description: "Transform your brand from forgettable to unforgettable with strategic identity design",
+      features: [
+        "Complete brand identity development",
+        "Logo design & brand guidelines",
+        "Rebranding & brand refresh",
+        "Brand strategy & positioning",
+        "Visual identity systems",
+        "Brand voice & messaging"
+      ],
+      highlight: "Stand out in crowded markets with powerful brand identity"
+    },
+    {
+      icon: Target,
+      title: "Lead Generation Systems",
+      description: "Automated systems that attract, nurture, and convert your ideal clients 24/7",
+      features: [
+        "Sales funnel development",
+        "Landing page optimization",
+        "Email marketing automation",
+        "Lead magnet creation",
+        "CRM integration & setup",
+        "Conversion rate optimization"
+      ],
+      highlight: "Generate qualified leads while you sleep"
+    },
+    {
+      icon: Users,
+      title: "Virtual Assistant Services",
+      description: "Professional VA team to handle your business operations so you can focus on growth",
+      features: [
+        "Administrative support",
+        "Customer service management",
+        "Content creation assistance",
+        "Social media management",
+        "Email & calendar management",
+        "Research & data entry"
+      ],
+      highlight: "Scale your business without scaling your stress"
+    },
+    {
+      icon: Calendar,
+      title: "Done-For-You Social Media",
+      description: "Complete social media management with content calendars that keep your audience engaged",
+      features: [
+        "Monthly content calendar creation",
+        "Daily post scheduling & publishing",
+        "Community management & engagement",
+        "Hashtag research & optimization",
+        "Story & reel production",
+        "Analytics & performance reporting"
+      ],
+      highlight: "30 days of content delivered monthly - just approve and watch engagement soar"
+    },
+    {
+      icon: Megaphone,
+      title: "Digital Marketing Mastery",
+      description: "Full-spectrum digital marketing that dominates your competition and captures market share",
+      features: [
+        "PPC advertising (Google & Facebook)",
+        "SEO & content marketing",
+        "Influencer partnerships",
+        "Email marketing campaigns",
+        "Marketing automation setup",
+        "Performance analytics & optimization"
+      ],
+      highlight: "ROI-focused campaigns that turn ad spend into profit"
+    },
+    {
+      icon: Zap,
+      title: "Growth Strategy & Consulting",
+      description: "Strategic guidance to accelerate your business growth and maximize market opportunities",
+      features: [
+        "Business growth strategy",
+        "Market analysis & research",
+        "Competitive positioning",
+        "Revenue optimization",
+        "Scaling & expansion planning",
+        "Performance measurement & KPIs"
+      ],
+      highlight: "Strategic insights that transform businesses into market leaders"
+    },
+    {
+      icon: Camera,
+      title: "Content Creation Powerhouse",
+      description: "Engaging content that builds communities and drives conversions across all platforms",
+      features: [
+        "Blog writing & SEO content",
+        "Social media content creation",
+        "Video scripts & storyboards",
+        "Graphic design & visual assets",
+        "Photography & image editing",
+        "Content strategy & planning"
+      ],
+      highlight: "Content that doesn't just fill feeds - it fills sales pipelines"
+    }
+  ];
+
   return (
     <section id="services" className="py-24 bg-muted" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,157 +141,79 @@ export function ServicesSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <h2 className="font-montserrat font-bold text-3xl md:text-5xl text-primary mb-6">
-            Transformations, Not Services
+            Services That Make Clients Salivate
           </h2>
-          <p className="font-sans text-xl text-muted-foreground max-w-3xl mx-auto">
-            We don't just deliver projects—we deliver outcomes. Each offering is designed to elevate your brand from where it is to where it needs to be.
+          <p className="font-sans text-xl text-muted-foreground max-w-4xl mx-auto">
+            Everything your business needs to dominate your market. From video production to lead generation, we deliver results that make competitors jealous and clients obsessed.
           </p>
         </motion.div>
 
-        {/* Brand Renaissance */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&h=800" 
-              alt="Creative team collaborating in modern workspace" 
-              className="rounded-xl shadow-lg w-full h-auto"
-              data-testid="img-brand-renaissance"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-          >
-            <h3 className="font-montserrat font-bold text-2xl md:text-3xl text-primary mb-6">
-              Brand Renaissance
-            </h3>
-            <p className="font-serif text-lg text-muted-foreground mb-6 leading-relaxed">
-              From forgotten to unforgettable. We don't just rebrand—we resurrect, reimagine, and revolutionize how the world sees your business.
-            </p>
-            <ul className="space-y-3 mb-8">
-              {[
-                "Complete brand identity transformation",
-                "Market positioning that cuts through noise",
-                "Visual language that speaks volumes"
-              ].map((item, index) => (
-                <li key={index} className="flex items-start">
-                  <Check className="w-6 h-6 text-accent mr-3 mt-0.5 flex-shrink-0" />
-                  <span className="font-sans text-muted-foreground">{item}</span>
-                </li>
-              ))}
-            </ul>
-            <Button 
-              onClick={() => scrollToSection('cta')}
-              className="bg-accent text-accent-foreground hover:bg-accent/90 font-montserrat font-semibold"
-              data-testid="button-start-renaissance"
-            >
-              Start Your Renaissance
-            </Button>
-          </motion.div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {services.map((service, index) => {
+            const IconComponent = service.icon;
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.1 }}
+              >
+                <Card className="h-full group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-background border-border hover:border-accent" data-testid={`card-service-${index}`}>
+                  <CardHeader className="pb-4">
+                    <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
+                      <IconComponent className="w-6 h-6 text-accent" />
+                    </div>
+                    <CardTitle className="font-montserrat font-bold text-lg text-primary group-hover:text-accent transition-colors">
+                      {service.title}
+                    </CardTitle>
+                    <CardDescription className="font-sans text-sm text-muted-foreground leading-relaxed">
+                      {service.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <ul className="space-y-2 mb-4">
+                      {service.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="flex items-start text-sm">
+                          <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 mr-3 flex-shrink-0"></div>
+                          <span className="font-sans text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="p-3 bg-accent/5 rounded-lg border border-accent/20">
+                      <p className="font-montserrat font-semibold text-xs text-accent text-center">
+                        {service.highlight}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* Digital Ecosystem */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          <motion.div 
-            className="lg:order-2"
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&h=800" 
-              alt="Modern office with strategy boards and design materials" 
-              className="rounded-xl shadow-lg w-full h-auto"
-              data-testid="img-digital-ecosystem"
-            />
-          </motion.div>
-          <motion.div 
-            className="lg:order-1"
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
-          >
-            <h3 className="font-montserrat font-bold text-2xl md:text-3xl text-primary mb-6">
-              Digital Ecosystem Design
+        <motion.div 
+          className="text-center mt-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
+        >
+          <div className="bg-gradient-to-r from-accent/10 to-supporting/10 rounded-2xl p-8 mb-8">
+            <h3 className="font-montserrat font-bold text-2xl md:text-3xl text-primary mb-4">
+              Ready to Dominate Your Market?
             </h3>
-            <p className="font-serif text-lg text-muted-foreground mb-6 leading-relaxed">
-              Your website isn't just a digital brochure—it's your brand's home, your conversion engine, your competitive advantage rolled into one powerful experience.
+            <p className="font-sans text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
+              Stop watching competitors steal your customers. These services work together to create an unstoppable growth engine for your business.
             </p>
-            <div className="grid sm:grid-cols-2 gap-4 mb-8">
-              {[
-                { title: "Conversion-Focused", desc: "Every pixel serves a purpose" },
-                { title: "Mobile-First", desc: "Beautiful on every device" },
-                { title: "Lightning Fast", desc: "Speed that converts" },
-                { title: "Story-Driven", desc: "Narratives that compel" }
-              ].map((item, index) => (
-                <div key={index} className="bg-background p-4 rounded-lg border border-border" data-testid={`feature-digital-${index}`}>
-                  <h4 className="font-montserrat font-semibold text-primary mb-2">{item.title}</h4>
-                  <p className="font-sans text-sm text-muted-foreground">{item.desc}</p>
-                </div>
-              ))}
-            </div>
             <Button 
               onClick={() => scrollToSection('cta')}
-              className="bg-supporting text-supporting-foreground hover:bg-supporting/90 font-montserrat font-semibold"
-              data-testid="button-build-digital-home"
+              size="lg"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 font-montserrat font-bold px-8 py-4 text-lg"
+              data-testid="button-dominate-market"
             >
-              Build Your Digital Home
+              Let's Build Your Empire
             </Button>
-          </motion.div>
-        </div>
-
-        {/* Movement Marketing */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 1.0 }}
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&h=800" 
-              alt="Brand strategy workshop with sticky notes and creative materials" 
-              className="rounded-xl shadow-lg w-full h-auto"
-              data-testid="img-movement-marketing"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 1.2 }}
-          >
-            <h3 className="font-montserrat font-bold text-2xl md:text-3xl text-primary mb-6">
-              Movement Marketing
-            </h3>
-            <p className="font-serif text-lg text-muted-foreground mb-6 leading-relaxed">
-              Stop chasing customers. Start building communities. We create marketing that doesn't interrupt—it invites, inspires, and ignites passion.
-            </p>
-            <div className="space-y-4 mb-8">
-              {[
-                { color: "bg-accent", text: "Content that creates conversations" },
-                { color: "bg-supporting", text: "Campaigns that build communities" },
-                { color: "bg-primary", text: "Strategies that spark movements" }
-              ].map((item, index) => (
-                <div key={index} className="flex items-center">
-                  <div className={`w-3 h-3 ${item.color} rounded-full mr-4`}></div>
-                  <span className="font-sans text-muted-foreground">{item.text}</span>
-                </div>
-              ))}
-            </div>
-            <Button 
-              onClick={() => scrollToSection('cta')}
-              variant="outline"
-              className="border-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground font-montserrat font-semibold"
-              data-testid="button-start-movement"
-            >
-              Start Your Movement
-            </Button>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
